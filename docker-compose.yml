@@ -1,4 +1,4 @@
-version: '3'
+version: "3"
 services:
   frontend:
     build:
@@ -10,6 +10,7 @@ services:
       - backend
     environment:
       - REACT_APP_API_URL=http://localhost:5000
+
   backend:
     build:
       context: ./backend
@@ -24,6 +25,7 @@ services:
       - DB_USER=root
       - DB_PASSWORD=root
       - DB_NAME=todoapp
+
   db:
     image: mysql:5.7
     ports:
@@ -33,5 +35,6 @@ services:
       - MYSQL_DATABASE=todoapp
     volumes:
       - mysql-data:/var/lib/mysql
+
 volumes:
   mysql-data:
